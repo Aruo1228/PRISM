@@ -44,13 +44,28 @@
   .nav-dl:hover{filter:brightness(1.08)}
 
   /* ---------- hero ---------- */
-  header{max-width:1120px;margin:0 auto;padding:96px 24px 80px;position:relative}
+  header{max-width:1120px;margin:0 auto;padding:96px 24px 80px;position:relative;isolation:isolate}
+  header::before{
+    content:"";position:absolute;top:-60px;bottom:0;left:50%;width:100vw;transform:translateX(-50%);
+    background:
+      linear-gradient(to right, rgba(9,9,11,.66) 0%, rgba(9,9,11,.2) 48%, rgba(9,9,11,0) 100%),
+      url("assets/hero.jpg") center 28%/cover no-repeat;
+    z-index:-2;
+  }
+  header::after{
+    content:"";position:absolute;top:-60px;bottom:0;left:50%;width:100vw;transform:translateX(-50%);
+    background:linear-gradient(to top, #09090b 0%, rgba(9,9,11,.88) 30%, rgba(9,9,11,.5) 58%, rgba(9,9,11,.06) 100%);
+    z-index:-1;
+  }
   .eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:12px;color:var(--sub);
-    border:1px solid var(--line);border-radius:999px;padding:6px 12px;letter-spacing:.08em}
+    border:1px solid var(--line);border-radius:999px;padding:6px 12px;letter-spacing:.08em;
+    background:rgba(9,9,11,.55);backdrop-filter:blur(6px)}
   .dot{width:6px;height:6px;border-radius:50%;background:var(--green);box-shadow:0 0 10px var(--green)}
-  h1{font-size:clamp(64px,13vw,168px);line-height:.9;letter-spacing:-.045em;margin:28px 0 0;font-weight:800}
+  h1{font-size:clamp(64px,13vw,168px);line-height:.9;letter-spacing:-.045em;margin:28px 0 0;font-weight:800;
+    text-shadow:0 6px 60px rgba(0,0,0,.55)}
   h1 .thin{font-weight:200;color:var(--sub)}
-  .lead{max-width:640px;font-size:clamp(16px,2.1vw,20px);color:#b9b6c2;margin:28px 0 0}
+  .lead{max-width:640px;font-size:clamp(16px,2.1vw,20px);color:#cfccd8;margin:28px 0 0;
+    text-shadow:0 2px 24px rgba(0,0,0,.7)}
   .lead b{color:var(--text);font-weight:600}
   .cta{display:flex;flex-wrap:wrap;gap:14px;margin-top:36px;align-items:center}
   .btn{display:inline-flex;align-items:center;gap:10px;padding:14px 22px;border-radius:14px;font-weight:600;font-size:15px;
@@ -210,6 +225,7 @@
     <button onclick="navigator.clipboard.writeText(document.getElementById('sha').textContent).then(()=>{this.textContent='已复制';setTimeout(()=>this.textContent='复制',1500)})">复制</button>
   </div>
 </section>
+
 
 <footer>
   <div class="fl">
