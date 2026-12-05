@@ -30,20 +30,7 @@
   ::selection{background:rgba(188,162,255,.35)}
 
   /* ---------- background ---------- */
-  .bg{position:fixed;inset:0;z-index:-2;background:
-    radial-gradient(900px 600px at 78% -10%, rgba(188,162,255,.18), transparent 60%),
-    radial-gradient(700px 500px at 10% 10%, rgba(43,255,87,.06), transparent 60%),
-    radial-gradient(800px 700px at 50% 110%, rgba(30,54,232,.14), transparent 65%),
-    var(--bg);}
-  .grid{position:fixed;inset:0;z-index:-1;pointer-events:none;
-    background-image:linear-gradient(rgba(255,255,255,.028) 1px,transparent 1px),
-                     linear-gradient(90deg,rgba(255,255,255,.028) 1px,transparent 1px);
-    background-size:64px 64px;
-    mask-image:radial-gradient(70% 60% at 50% 20%,#000 20%,transparent 100%);
-    -webkit-mask-image:radial-gradient(70% 60% at 50% 20%,#000 20%,transparent 100%);
-  }
-  .noise{position:fixed;inset:0;z-index:-1;opacity:.035;pointer-events:none;
-    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");}
+  .bg{position:fixed;inset:0;z-index:-2;background:#09090b;}
 
   /* ---------- nav ---------- */
   nav{position:sticky;top:0;z-index:50;backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);
@@ -77,9 +64,6 @@
   .meta code{color:#a9a4b8}
 
   /* prism visual */
-  .prism{position:absolute;right:-40px;top:60px;width:520px;height:520px;pointer-events:none;opacity:.9}
-  .prism svg{width:100%;height:100%}
-  @media (max-width:900px){.prism{display:none}}
 
   /* ---------- sections ---------- */
   section{max-width:1120px;margin:0 auto;padding:72px 24px}
@@ -103,7 +87,6 @@
     background:linear-gradient(180deg,rgba(255,255,255,.055),rgba(255,255,255,.015))}
   .build-top{display:flex;flex-wrap:wrap;gap:18px;align-items:center;padding:24px 26px;border-bottom:1px solid var(--line)}
   .tag{font-size:11px;letter-spacing:.12em;color:#0b0b0d;background:var(--green);padding:4px 9px;border-radius:6px;font-weight:700}
-  .build-top h3{margin:0;font-size:20px}
   .build-top .size{margin-left:auto;font-size:12px;color:#6f7480}
   .clog{padding:8px 26px 26px}
   .clog li{list-style:none;position:relative;padding:14px 0 14px 22px;color:#b3b1bf;font-size:14px;border-bottom:1px dashed rgba(255,255,255,.05)}
@@ -158,7 +141,7 @@
 </style>
 </head>
 <body>
-<div class="bg"></div><div class="grid"></div><div class="noise"></div>
+    <div class="bg"></div>
 
 <nav>
   <div class="nav-in">
@@ -179,27 +162,6 @@
 </nav>
 
 <header>
-  <div class="prism">
-    <svg viewBox="0 0 400 400" fill="none">
-      <defs>
-        <linearGradient id="g1" x1="0" y1="0" x2="1" y2="1">
-          <stop offset="0" stop-color="#BCA2FF" stop-opacity=".9"/>
-          <stop offset="1" stop-color="#1E36E8" stop-opacity=".15"/>
-        </linearGradient>
-        <linearGradient id="g2" x1="0" y1="0" x2="1" y2="0">
-          <stop offset="0" stop-color="#2BFF57" stop-opacity="0"/>
-          <stop offset=".5" stop-color="#2BFF57" stop-opacity=".8"/>
-          <stop offset="1" stop-color="#2BFF57" stop-opacity="0"/>
-        </linearGradient>
-      </defs>
-      <path d="M200 40 360 340H40L200 40Z" stroke="url(#g1)" stroke-width="1.4"/>
-      <path d="M200 120 300 300H100L200 120Z" fill="#BCA2FF" fill-opacity=".05" stroke="#BCA2FF" stroke-opacity=".25"/>
-      <path d="M200 40 200 340" stroke="url(#g2)" stroke-width="1.4"/>
-      <circle cx="200" cy="40" r="3.5" fill="#BCA2FF"/>
-      <circle cx="360" cy="340" r="2.5" fill="#BCA2FF" fill-opacity=".6"/>
-      <circle cx="40" cy="340" r="2.5" fill="#BCA2FF" fill-opacity=".6"/>
-    </svg>
-  </div>
 
   <div class="eyebrow"><span class="dot"></span> v1.1.31 · 基于 Alight Motion 5.0.161</div>
   <h1>PRISM<span class="thin">.</span></h1>
@@ -222,7 +184,6 @@
   <div class="build reveal">
     <div class="build-top">
       <span class="tag">LATEST</span>
-      <h3>缩略图这一版终于对了</h3>
       <span class="size">146,818,012 字节 · SHA-256 已更新</span>
     </div>
     <ul class="clog">
