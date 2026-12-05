@@ -103,11 +103,15 @@
   .build-top{display:flex;flex-wrap:wrap;gap:18px;align-items:center;padding:24px 26px;border-bottom:1px solid var(--line)}
   .tag{font-size:11px;letter-spacing:.12em;color:#0b0b0d;background:var(--green);padding:4px 9px;border-radius:6px;font-weight:700}
   .build-top .size{margin-left:auto;font-size:12px;color:#6f7480}
-  .clog{padding:8px 26px 26px}
-  .clog li{list-style:none;position:relative;padding:14px 0 14px 22px;color:#b3b1bf;font-size:14px;border-bottom:1px dashed rgba(255,255,255,.05)}
-  .clog li:last-child{border-bottom:0}
-  .clog li:before{content:"";position:absolute;left:2px;top:22px;width:6px;height:6px;border-radius:50%;background:var(--accent)}
-  .clog li b{color:var(--text);font-weight:600}
+  .clog{padding:6px 26px 22px}
+  .clog article{display:flex;gap:26px;align-items:flex-start;padding:24px 0;border-bottom:1px dashed rgba(255,255,255,.06)}
+  .clog article:last-child{border-bottom:0;padding-bottom:10px}
+  .clog .copy{flex:1;min-width:0}
+  .clog h4{margin:0 0 8px;font-size:16px;font-weight:650;color:var(--text)}
+  .clog p{margin:0;color:#a9a7b5;font-size:14px;line-height:1.75}
+  .clog .shot{width:320px;flex:none;border-radius:12px;overflow:hidden;border:1px solid var(--line);background:rgba(255,255,255,.03)}
+  .clog .shot img{display:block;width:100%;height:auto}
+  @media (max-width:760px){.clog{padding:6px 18px 18px}.clog article{flex-direction:column;gap:16px}.clog .shot{width:100%}}
 
   /* steps */
   .steps{counter-reset:s;display:grid;grid-template-columns:minmax(0,1fr);gap:12px}
@@ -201,13 +205,41 @@
       <span class="tag">LATEST</span>
       <span class="size">146,818,012 字节 · SHA-256 已更新</span>
     </div>
-    <ul class="clog">
-      <li><b>真渲染缩略图</b> — 项目卡片改成调用 AM 自己的 GL 渲染器，0s 处的效果、形状、媒体全部进画面，不再只显示素材原图。</li>
-      <li><b>热更新</b> — 从编辑器回来，主页自动检测项目目录变化并重建卡片，不用重启应用。</li>
-      <li><b>缓存不堆积</b> — 缩略图按项目 UUID 归档，出新图先删旧图；项目删掉后孤儿缓存也会被扫掉。</li>
-      <li><b>隐藏缩略图</b> — 主题设置新增开关，关掉后不生成也不缓存，卡片回到纯文字排版。</li>
-      <li><b>清理</b> — 删掉旧的反射渲染死代码和一轮测试产物，安装包体积不变，启动路径更短。</li>
-    </ul>
+    <div class="clog">
+      <article>
+        <div class="copy">
+          <h4>真渲染缩略图</h4>
+          <p>项目卡片不再拿素材原图凑数。现在直接调 AM 自己的 GL 渲染器，把 0s 处的效果、形状、媒体都画进缩略图 —— RGB 分割、圆形遮罩、图层关系全部保留。改完项目回到主页，卡片会自己重画，不用重启。</p>
+        </div>
+        <div class="shot"><img src="assets/shot-thumbs.jpg" alt="项目卡片缩略图" loading="lazy"></div>
+      </article>
+      <article>
+        <div class="copy">
+          <h4>导入自定义效果 XML</h4>
+          <p>设置里新增入口，选一个 XML 就能挂进「本地导入」分类。解析走 AM 自己的 VisualEffectParser，导完直接能在效果面板里用，不用重启，也不用改包。</p>
+        </div>
+        <div class="shot"><img src="assets/shot-effects.jpg" alt="导入效果 XML" loading="lazy"></div>
+      </article>
+      <article>
+        <div class="copy">
+          <h4>运行日志与导出</h4>
+          <p>设置 → 开发者选项里能看 hook 日志和 UI 日志，崩溃记录单独一栏。支持一键导出成 txt，走系统分享发出去 —— 反馈问题不用再靠录屏猜。</p>
+        </div>
+        <div class="shot"><img src="assets/shot-logs.jpg" alt="运行日志" loading="lazy"></div>
+      </article>
+      <article>
+        <div class="copy">
+          <h4>创建项目数值记忆修复</h4>
+          <p>新建项目面板以前只记住比例，分辨率和帧率每次都要重选。现在六个参数全部落盘：比例、分辨率、帧率、背景、宽、高，下次打开就是上次那套配置。</p>
+        </div>
+      </article>
+      <article>
+        <div class="copy">
+          <h4>编辑器主色调替换</h4>
+          <p>编辑器里的青绿强调色统一换成紫色 #BCA2FF，轨道头、多选栏、预览区背景一起改，跟主页的主题色对上了。</p>
+        </div>
+      </article>
+    </div>
   </div>
 </section>
 
