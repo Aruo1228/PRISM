@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Prism — 专为 UT 动画打造的超级 Alight Motion 改版</title>
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M16 2 30 26H2L16 2Z' fill='none' stroke='%23BCA2FF' stroke-width='2'/%3E%3Cpath d='M16 10 23 22H9L16 10Z' fill='%23BCA2FF' fill-opacity='.25'/%3E%3C/svg%3E">
+<link rel="icon" href="assets/icon.png">
 <meta name="description" content="Prism 是专为 UT 动画打造的 Alight Motion 改版：自绘主页、真渲染缩略图、曲线工具、本地效果与横屏布局。">
 <style>
   :root{
@@ -101,6 +101,13 @@
   /* build list */
   .build{border:1px solid var(--line);border-radius:22px;overflow:hidden;
     background:linear-gradient(180deg,rgba(255,255,255,.055),rgba(255,255,255,.015))}
+  details.log{border:1px solid var(--line);border-radius:18px;background:rgba(255,255,255,.04);margin-bottom:14px;overflow:hidden}
+  details.log summary{padding:18px 22px;cursor:pointer;font-size:18px;font-weight:650;display:flex;align-items:center;gap:12px;list-style:none}
+  details.log summary::-webkit-details-marker{display:none}
+  details.log summary:after{content:"+";margin-left:auto;color:#8b8f9a;font-size:20px;font-weight:400}
+  details.log[open] summary:after{content:"\2013"}
+  details.log summary small{font-size:12px;color:#8b8f9a;font-weight:400}
+  details.log .clog{padding:0 22px 18px}
   .build-top{display:flex;flex-wrap:wrap;gap:18px;align-items:center;padding:24px 26px;border-bottom:1px solid var(--line)}
   .tag{font-size:11px;letter-spacing:.12em;color:#0b0b0d;background:var(--green);padding:4px 9px;border-radius:6px;font-weight:700}
   .build-top .size{margin-left:auto;font-size:12px;color:#6f7480}
@@ -159,7 +166,7 @@
   @keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
   @media (prefers-reduced-motion:reduce){.reveal{animation:none}}
 </style>
-</head>
+--></head>
 <body>
     <div class="bg"></div>
 
@@ -190,7 +197,10 @@
 
   <div class="cta">
     <a class="btn primary" href="https://github.com/Aruo1228/PRISM/releases/download/v1.1.31/Prism-1.1.31.apk" download>
-      下载 APK <small>139.99 MB</small>
+      下载 APK <small>1.1.31 · 139.99 MB</small>
+    </a>
+    <a class="btn ghost preview" href="https://github.com/Aruo1228/PRISM/releases/download/v1.1.32/Prism-1.1.32.apk">
+      下载抢先版 <small>Alpha 1.1.32</small>
     </a>
     <a class="btn ghost" href="#build">看看改了什么</a>
   </div>
@@ -200,14 +210,48 @@
 
 
 <section id="build">
-  <div class="sec-head"><h2>1.1.31</h2><span class="sec-sub">更新日志</span></div>
-  <div class="build reveal">
-    <div class="build-top">
-      <span class="tag">LATEST</span>
-      <span class="size">146,859,048 字节 · SHA-256 已更新</span>
-    </div>
+  <div class="sec-head"><h2>更新日志</h2><span>CHANGELOG</span></div>
+
+  <details class="log reveal" open>
+    <summary><span class="tag">ALPHA</span> Alpha 1.1.32 <small>抢先版</small></summary>
     <div class="clog">
       <article>
+        <div class="copy">
+          <h4>项目搜索</h4>
+          <p>主页右下角放大镜，点开顶部搜索栏，按项目名实时过滤；搜索时顶部标签栏和字体栏自动隐藏，无结果会提示换关键词。</p>
+        </div>
+      </article>
+      <article>
+        <div class="copy">
+          <h4>项目排序</h4>
+          <p>主题设置第一项，可在「按时间」和「按名字」之间切换。按时间是最新修改的排最前，项目和元素两个列表都生效。</p>
+        </div>
+      </article>
+      <article>
+        <div class="copy">
+          <h4>官网入口与更新检测</h4>
+          <p>设置页顶部新增「访问官网」，应用内直接打开；启动时后台查 GitHub Release，有新版本会弹窗提醒，点一下跳到下载页。</p>
+        </div>
+      </article>
+      <article>
+        <div class="copy">
+          <h4>全新图标</h4>
+          <p>换成紫色六边形棱镜，桌面和官网同步。</p>
+        </div>
+      </article>
+      <article>
+        <div class="copy">
+          <h4>预设入口修复</h4>
+          <p>图层面板的「预设」按钮回来了，从自定义主页进编辑器也能直接保存和应用预设。</p>
+        </div>
+      </article>
+    </div>
+  </details>
+
+  <details class="log reveal">
+    <summary>1.1.31 <small>正式版</small></summary>
+    <div class="clog">
+<article>
         <div class="copy">
           <h4>真渲染缩略图</h4>
           <p>项目卡片不再拿素材原图凑数。现在直接调 AM 自己的 GL 渲染器，把 0s 处的效果、形状、媒体都画进缩略图 —— RGB 分割、圆形遮罩、图层关系全部保留。改完项目回到主页，卡片会自己重画，不用重启。</p>
@@ -238,10 +282,8 @@
         <div class="copy">
           <h4>编辑器主色调替换</h4>
           <p>编辑器里的青绿强调色统一换成紫色 #BCA2FF，轨道头、多选栏、预览区背景一起改，跟主页的主题色对上了。</p>
-        </div>
-      </article>
     </div>
-  </div>
+  </details>
 </section>
 
 <section id="install">
