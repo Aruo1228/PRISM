@@ -166,6 +166,7 @@
   .reveal{animation:rise .6s ease both}
   @keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
   @media (prefers-reduced-motion:reduce){.reveal{animation:none}}
+.btn.disabled,.nav-dl.disabled{opacity:.42;filter:grayscale(1);pointer-events:none;cursor:not-allowed}
 </style>
 --></head>
 <body>
@@ -185,7 +186,7 @@
       <a href="#build">更新</a>
       <a href="#install">安装</a>
     </div>
-    <a class="nav-dl" href="https://github.com/Aruo1228/PRISM/releases/download/v1.1.31/Prism-1.1.31.apk" download>下载</a>
+    <a class="nav-dl disabled" href="javascript:void(0)">版本迭代中</a>
   </div>
 </nav>
 
@@ -197,12 +198,8 @@
   <p class="lead">专为 UT 动画打造的超级 <b>Alight Motion</b> 改版。</p>
 
   <div class="cta">
-    <a class="btn primary" href="https://github.com/Aruo1228/PRISM/releases/download/v1.1.31/Prism-1.1.31.apk" download>
-      下载 APK <small>1.1.31 · 139.99 MB</small>
-    </a>
-    <a class="btn ghost preview" href="https://github.com/Aruo1228/PRISM/releases/download/v1.1.32/Prism-1.1.32.apk">
-      下载抢先版 <small>Alpha 1.1.32</small>
-    </a>
+    <a class="btn primary disabled" href="javascript:void(0)">版本迭代中</a>
+    <a class="btn ghost preview disabled" href="javascript:void(0)">版本迭代中</a>
     <a class="btn ghost" href="#build">看看改了什么</a>
   </div>
 </header>
