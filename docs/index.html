@@ -68,6 +68,8 @@
   .lead{max-width:640px;font-size:clamp(16px,2.1vw,20px);color:#cfccd8;margin:28px 0 0;
     text-shadow:0 2px 24px rgba(0,0,0,.7)}
   .lead b{color:var(--text);font-weight:600}
+  .btn.disabled{background:#26262c;color:#6f7480;border-color:#2f2f36;pointer-events:none;cursor:default;box-shadow:none}
+  .nav-dl.disabled{background:#26262c;color:#6f7480;pointer-events:none}
   .cta{display:flex;flex-wrap:wrap;gap:14px;margin-top:36px;align-items:center}
   .btn{display:inline-flex;align-items:center;gap:10px;padding:14px 22px;border-radius:14px;font-weight:600;font-size:15px;
     transition:.18s transform,.18s box-shadow,.18s background}
@@ -186,7 +188,7 @@
       <a href="#build">更新</a>
       <a href="#install">安装</a>
     </div>
-    <a class="nav-dl" href="https://github.com/Aruo1228/PRISM/releases/download/v1.1.4/Prism-1.1.4.apk" download>下载</a>
+    <span class="nav-dl disabled">版本迭代中</span>
   </div>
 </nav>
 
@@ -197,12 +199,8 @@
   <p class="lead">专为 UT 动画打造的超级 <b>Alight Motion</b> 改版。</p>
 
   <div class="cta">
-    <a class="btn primary" href="https://github.com/Aruo1228/PRISM/releases/download/v1.1.4/Prism-1.1.4.apk" download>
-        下载 APK <small>1.1.4 · 138 MB</small>
-      </a>
-    <a class="btn ghost preview" href="https://github.com/Aruo1228/PRISM/releases">
-        下载历史版本
-      </a>
+    <span class="btn primary disabled">版本迭代中</span>
+    <span class="btn ghost disabled">版本迭代中</span>
     <a class="btn ghost" href="#build">看看改了什么</a>
   </div>
 </header>
